@@ -349,6 +349,14 @@ html.cursor .cur-dot,html.cursor .cur-ring{opacity:1}
 [data-style="ai"] .loader i::after{background:var(--grad)}
 [data-style="ai"] .loader span{font-weight:600;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 [data-style="ai"] .loader div::after{content:"\2726  THINKING...";display:block;margin-top:14px;font-size:.72rem;letter-spacing:.3em;color:var(--soft)}
+.mark{display:inline-flex;align-items:center;gap:10px}
+.mark::before{content:none!important}
+.mark img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--line);flex:none}
+[data-style="tech"] .mark img{border-radius:9px}
+[data-style="ai"] .mark img{border:0;padding:2px;background:var(--grad)}
+.loader .lg{display:block;width:104px;height:104px;margin:0 auto 20px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);animation:rise .9s ease both}
+[data-style="tech"] .loader .lg{border-radius:26%}
+[data-style="ai"] .loader .lg{border:0;padding:3px;background:var(--grad)}
 @media(max-width:820px){
   .bento{grid-template-columns:1fr}
   .c2,.c3,.c4,.c6{grid-column:1/-1}
@@ -377,7 +385,7 @@ html.cursor .cur-dot,html.cursor .cur-ring{opacity:1}
 </style>
 </head>
 <body>
-<div class="loader" id="loader"><div><span>Md. Rasel</span><i></i></div></div>
+<div class="loader" id="loader"><div><img class="lg" src="logo.jpg" alt="" onerror="this.remove()"><span>Md. Rasel</span><i></i></div></div>
 <div class="orb o1" id="o1"></div><div class="orb o2" id="o2"></div>
 <canvas id="nn" aria-hidden="true"></canvas>
 <div id="progress"></div>
@@ -386,9 +394,9 @@ html.cursor .cur-dot,html.cursor .cur-ring{opacity:1}
 <div class="bar" id="bar">
   <div class="wrap">
     <header>
-      <a class="mark" href="#top">Md. Rasel</a>
+      <a class="mark" href="#top"><img src="logo.jpg" alt="" width="34" height="34" onerror="this.remove()">Md. Rasel</a>
       <nav>
-        <div class="menu" id="menu"><a href="#about" data-bn="আমার সম্পর্কে">About</a><a href="#experience" data-bn="অভিজ্ঞতা">Experience</a><a href="#gallery" data-bn="গ্যালারি">Gallery</a><a href="#articles" data-nav="articles" data-bn="আর্টিকেল">Articles</a><a href="#contact" data-bn="যোগাযোগ">Contact</a></div>
+        <div class="menu" id="menu"><a href="#about" data-bn="আমার সম্পর্কে">About</a><a href="#experience" data-bn="অভিজ্ঞতা">Experience</a><a href="#gallery" data-bn="গ্যালারি">Gallery</a><a href="#articles" data-nav="articles" data-bn="আর্টিকেল">Articles</a><a href="cv.html" data-bn="সিভি">CV</a><a href="#contact" data-bn="যোগাযোগ">Contact</a></div>
         <div class="pal-wrap">
           <button class="theme-btn" id="palBtn" type="button" aria-label="Appearance: colour and style" aria-expanded="false" aria-controls="pal">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5a6 6 0 0 1-12 0C6 9.2 12 3 12 3z"/></svg>
@@ -449,6 +457,7 @@ html.cursor .cur-dot,html.cursor .cur-ring{opacity:1}
         <button class="btn" type="button" id="shareBtn" data-bn="শেয়ার / QR">Share / QR</button>
         <button class="btn" type="button" id="vcardBtn" data-bn="কন্টাক্ট সেভ করুন">Save Contact</button>
         <a class="btn" href="#experience" data-bn="অভিজ্ঞতা দেখুন">View experience</a>
+        <a class="btn" href="cv.html" data-bn="সিভি দেখুন">View CV</a>
       </div>
     </div>
 
@@ -668,21 +677,24 @@ html.cursor .cur-dot,html.cursor .cur-ring{opacity:1}
   // Bangla te likhleo hobe. Prottek paragraph ek ta "..." er bhitore. "## " diye shuru korle seta sub-heading hoy.
   // Ekdom shob article muche felle Articles section o menu theke lukiye jabe.
   var ARTICLES = [
-    {
-      id: "field-sales-lessons",          // chhoto, shudhu English letter/number, space chara (article er link e lage)
-      title: "ফিল্ড সেলস আমাকে যা শিখিয়েছে",
-      category: "Sales",
-      date: "2026-11-11",                 // bochor-mash-din
-      summary: "ফিল্ড সেলস শুধু প্রোডাক্ট বেচা না। এটা মানুষ চেনা।",
-      image: "",                          // chobi dite chaile naam likhun, jemon "article1.jpg"
-      body: [
-        "ফিল্ড সেলস শুধু প্রোডাক্ট বেচা না। এটা মানুষ চেনা।",
-        "গত ৩ বছর ধরে মাঠ পর্যায়ে কাজ করে আমি একটা জিনিস বুঝেছি - দোকানদার তার দোকান থেকে না, তার বিশ্বাস থেকে অর্ডার দেয়।",
-        "সকালে মার্কেটে বের হওয়া, প্রতিটা আউটলেটে গিয়ে কথা বলা, ডিউ কালেকশন, টার্গেটের প্রেশার - এগুলো আমাকে শৃঙ্খলা, ধৈর্য আর কমিউনিকেশন শিখিয়েছে।",
-        "আমি বিশ্বাস করি, একজন ভালো সেলস রিপ্রেজেন্টেটিভের কাজ অর্ডার নেওয়া না, ডিলারের ব্যবসা বাড়ানো। ডিলার লাভ করলে কোম্পানি এমনিতেই বাড়বে।",
-        "আমার লক্ষ্য এখন একটাই - মাঠের এই বাস্তব অভিজ্ঞতাকে কাজে লাগিয়ে একদিন একজন দক্ষ টেরিটরি সেলস ম্যানেজার হওয়া।"
-      ]
-    }
+      {
+          "id": "the-unspoken",
+          "title": "The Unspoken",
+          "category": "Poetry",
+          "date": "2026-11-13",
+          "summary": "I am not broken, I am just tired.",
+          "image": "",
+          "body": "I have no reason to be sad,\nyet my chest feels heavy.\nLike clouds have gathered in the sky,\nbut the rain refuses to fall.\nIt wants to pour, but it cannot.\n\nI smile, I talk, I blend in with everyone —\nbut at the end of the day, when I am alone,\nI feel like a stranger to myself.\nAs if I am lost inside my own soul.\n\nI want to tell someone,\n\"You know, I don't feel good.\"\nBut what will I say? I don't even know why I don't feel good.\nI just know, something is missing.\nSomething that was supposed to be here,\nis not here anymore.\n\nMaybe I am not missing someone,\nI am missing me.\nThe me who used to be happy with so little.\nThe me who used to laugh with an open heart,\nand cry with an open soul.\n\nNow I just stay silent.\nBecause even tears need a language,\nand my tears have no language.\nMy pain has no name.\n\nI am not broken,\nI am just tired.\nTired of being strong for so long.\nTired of saying \"I am fine\" for so long.\n\nIf just once, someone came and said,\n\"It's okay, you don't have to be strong.\"\nThen maybe this gathered cloud\nwould finally fall as rain."
+      },
+      {
+          "id": "field-sales-lessons",
+          "title": "ফিল্ড সেলস আমাকে যা শিখিয়েছে",
+          "category": "Sales",
+          "date": "2026-11-11",
+          "summary": "ফিল্ড সেলস শুধু প্রোডাক্ট বেচা না। এটা মানুষ চেনা।",
+          "image": "",
+          "body": "ফিল্ড সেলস শুধু প্রোডাক্ট বেচা না। এটা মানুষ চেনা।\n\nগত ৩ বছর ধরে মাঠ পর্যায়ে কাজ করে আমি একটা জিনিস বুঝেছি - দোকানদার তার দোকান থেকে না, তার বিশ্বাস থেকে অর্ডার দেয়।\n\nসকালে মার্কেটে বের হওয়া, প্রতিটা আউটলেটে গিয়ে কথা বলা, ডিউ কালেকশন, টার্গেটের প্রেশার - এগুলো আমাকে শৃঙ্খলা, ধৈর্য আর কমিউনিকেশন শিখিয়েছে।\n\nআমি বিশ্বাস করি, একজন ভালো সেলস রিপ্রেজেন্টেটিভের কাজ অর্ডার নেওয়া না, ডিলারের ব্যবসা বাড়ানো। ডিলার লাভ করলে কোম্পানি এমনিতেই বাড়বে।\n\nআমার লক্ষ্য এখন একটাই - মাঠের এই বাস্তব অভিজ্ঞতাকে কাজে লাগিয়ে একদিন একজন দক্ষ টেরিটরি সেলস ম্যানেজার হওয়া।"
+      }
   ];
   // ===================================
 
